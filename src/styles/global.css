@@ -130,6 +130,16 @@ p { margin: 0; }
 .prose blockquote { margin-inline: 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--accent); font: 500 1.375rem/1.4 var(--display); color: #fff; }
 .prose img { border-radius: 2px; background: #f4f4f0; }
 .prose figure { margin-inline: 0; }
+.prose figure.shot { margin-block: 2em; }
+.prose figure.shot a { display: block; }
+.prose figure.shot img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+.prose figcaption { margin-top: 10px; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
+.prose figcaption strong { color: var(--ink); }
+.prose .callout { font-size: 1rem; }
+.prose .callout > :first-child { margin-top: 0; }
+.prose .callout > * + * { margin-top: 0.8em; }
+.prose dl.glossary dt { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #fff; margin-top: 1.2em; scroll-margin-top: 16px; }
+.prose dl.glossary dd { margin: 0.2em 0 0; color: var(--muted); }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5em; }
 .prose code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); padding: 0.12em 0.36em; border-radius: 3px; }
 .prose pre { font-size: 0.875rem; line-height: 1.6; padding: 18px 20px; border-radius: 6px; overflow-x: auto; border: 1px solid var(--rule); }

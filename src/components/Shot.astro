@@ -1,0 +1,16 @@
+---
+// A screenshot in a guide or post: optimized image, linked to the full-size original
+// (screenshots are much wider than the text column), with a caption from the slot.
+import { Image } from 'astro:assets';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+}
+const { src, alt } = Astro.props;
+---
+<figure class="shot">
+  <a href={src.src} title="Open full size">
+    <Image src={src} alt={alt} widths={[680, 1024, 1440]} sizes="(max-width: 900px) 100vw, 68ch" />
+  </a>
+  {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
+</figure>

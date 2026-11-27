@@ -1,0 +1,58 @@
+---
+// How devices reach trantor: Cloudflare Tunnel + Access for web apps, Tailscale for SSH and alerts.
+// Used by the homelab guide. Colors follow the site tokens so it reads on the dark background.
+---
+<figure class="access-diagram" role="img" aria-label="Diagram: iPhone, iPad and any browser connect over the internet either through Cloudflare (tunnel plus a login check) or through Tailscale (a private network of my devices) to trantor at home. trantor's apps listen only on the machine itself.">
+  <svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ad-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="ad-accent-fill" />
+      </marker>
+    </defs>
+    <g class="ad-box">
+      <rect x="20" y="40" width="170" height="250" rx="14" />
+      <rect x="300" y="40" width="230" height="110" rx="14" />
+      <rect x="300" y="180" width="230" height="110" rx="14" />
+      <rect x="640" y="40" width="200" height="250" rx="14" class="ad-home" />
+    </g>
+    <text x="105" y="30" class="ad-title">Me, anywhere</text>
+    <text x="105" y="95" class="ad-big">iPhone</text>
+    <text x="105" y="160" class="ad-big">iPad</text>
+    <text x="105" y="225" class="ad-big">Mac / any browser</text>
+    <text x="415" y="75" class="ad-title">Cloudflare Tunnel</text>
+    <text x="415" y="98">+ Cloudflare Access login</text>
+    <text x="415" y="122">web apps and browser terminal</text>
+    <text x="415" y="215" class="ad-title">Tailscale</text>
+    <text x="415" y="238">private network of my devices</text>
+    <text x="415" y="262">SSH, phone alerts</text>
+    <text x="740" y="30" class="ad-title">trantor (at home)</text>
+    <text x="740" y="80">dashboard</text>
+    <text x="740" y="105">small web apps</text>
+    <text x="740" y="130">notification server</text>
+    <text x="740" y="155">SSH (terminal)</text>
+    <text x="740" y="180">Claude Code sessions</text>
+    <text x="740" y="240" class="ad-note">apps listen only on</text>
+    <text x="740" y="258" class="ad-note">the machine itself</text>
+    <g class="ad-arrows" marker-end="url(#ad-arrow)">
+      <path d="M190,110 C240,110 250,95 298,95" />
+      <path d="M190,215 C240,215 250,235 298,235" />
+      <path d="M530,95 C580,95 590,110 638,110" />
+      <path d="M530,235 C580,235 590,200 638,200" />
+    </g>
+    <text x="584" y="80" class="ad-note ad-small">outbound tunnel</text>
+  </svg>
+</figure>
+
+<style>
+  .access-diagram { margin-inline: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 520px; height: auto; }
+  text { fill: var(--ink); font: 400 13px var(--body); text-anchor: middle; }
+  .ad-title { font: 600 15px var(--body); }
+  .ad-big { font-size: 15px; }
+  .ad-note { fill: var(--muted); font-size: 12px; }
+  .ad-small { font-size: 11px; }
+  .ad-box rect { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .ad-box .ad-home { stroke: var(--accent); stroke-width: 2; }
+  .ad-arrows path { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .ad-accent-fill { fill: var(--accent); }
+</style>
