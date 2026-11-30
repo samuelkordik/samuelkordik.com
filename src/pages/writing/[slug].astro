@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('writing', (e) => !e.data.draft);
+  const posts = await getCollection('writing', (e) => import.meta.env.DEV || !e.data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
