@@ -15,6 +15,7 @@ Samuel Kordik's personal hub: EMS leader, data analyst, educator, and a **creati
 - **Astro** + MDX content collections (`src/content/{writing,work,teaching,guides}`), zod schemas in `src/content.config.ts`. Resume data lives in `src/data/resume.yaml`.
 - Deployment: GitHub Actions (`withastro/action`) → GitHub Pages, repo `samuelkordik/samuelkordik.com` (public). The custom domain is set in repo Settings → Pages (a CNAME file is ignored by Actions deploys). Currently `new.samuelkordik.com` (preview); switch to `samuelkordik.com` at cutover.
 - **Node 22 is required** (Astro 7). trantor's system Node is 20, so use the local install: `export PATH=$HOME/.local/opt/node22/bin:$PATH`. Never touch the system Node.
+- Dev server: since 2026-11-30 it runs as the Docker container `site-astro-dev` (node:22, host network, `127.0.0.1:4321`, restarts on its own) because trantor's host Node is 20 and Astro 7 needs ≥ 22.12; `docker logs site-astro-dev`, `docker restart site-astro-dev`. Run other npm/astro commands through node 22 too, not the host Node.
 - Commands: `npm run dev -- --host 127.0.0.1`, `npm run build`, `npm run check`, `npx astro preview --host 127.0.0.1`. To view from another machine: `ssh -L 4321:127.0.0.1:4321 trantor`, then open http://localhost:4321.
 - After changing URLs: run `node scripts/check-redirects.mjs` against a running preview. Every old WordPress URL must resolve.
 - Screenshots: Playwright can't install on Ubuntu 20.04, so use the `mcr.microsoft.com/playwright:v1.56.0-noble` Docker image with `--network host` (see `mockups/README.md`).
@@ -38,6 +39,7 @@ Samuel Kordik's personal hub: EMS leader, data analyst, educator, and a **creati
 - **Ad-hoc shared file:** `public/files/<name>`, served at `/files/<name>`.
 - **Resume and career chart:** edit `src/data/resume.yaml`. Both /about/ and /resume/ redraw from it. Site-wide facts (mission, email, social links, nav) live in `src/data/site.ts`.
 - Animated GIFs go in `public/images/` (Astro's image pipeline would flatten them).
+- **The dashboard's Writing tab (blogedit add-on) also writes here.** It saves drafts under `src/content/{writing,guides}/<slug>/` (new drafts are hidden via `.git/info/exclude`), keeps draft commits on the private ref `refs/blogedit/drafts`, and publishes one post at a time straight to `main`. Edits to an already-published post are ordinary uncommitted changes until Samuel publishes them: **never stage or push changes under `src/content/` that you did not make** (no `git add -A` / `git commit -a` here).
 
 ## Layout
 - `archive/` (**gitignored**): WP REST JSON dump (`wp-json/`), downloaded media (`media/`, mirrors `wp-content/uploads/`), rendered HTML of key pages, and the cPanel backup once taken. It may contain secrets (wp-config). Never commit it.
