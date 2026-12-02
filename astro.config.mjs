@@ -19,5 +19,5 @@ export default defineConfig({
   markdown: {
     shikiConfig: { theme: 'github-dark-dimmed' },
   },
-  image: { layout: 'constrained' },
+  image: { layout: 'constrained', domains: ['i.ytimg.com', 'i.vimeocdn.com'] },
 });
