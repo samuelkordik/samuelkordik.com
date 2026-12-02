@@ -88,3 +88,9 @@ test('narrative citation after an unrelated @handle still converts', async () =>
   const html = await render('Follow @samuelkordik. As @sasson2010 said, see [@sasson2010].');
   expect(text(html)).toContain('Follow @samuelkordik. As Sasson et al. (2010) said');
 });
+
+test('DOIs get break points so a line never ends on a lone digit', async () => {
+  const html = await render('Cite [@sasson2010].');
+  expect(html).toContain('CIRCOUTCOMES.<wbr>109.<wbr>889576');
+  expect(text(html)).toContain('https://doi.org/10.1161/CIRCOUTCOMES.109.889576');
+});

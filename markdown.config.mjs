@@ -46,6 +46,22 @@ function splitAtUnknownHandles(value, keys) {
   return parts;
 }
 
+// Long URLs/DOIs otherwise break wherever the line ends (leaving a lone last digit). Offer
+// break points after "/" and "." inside URLs instead.
+function addUrlBreaks(node) {
+  node.children = (node.children ?? []).flatMap((child) => {
+    if (child.type === 'element') { addUrlBreaks(child); return [child]; }
+    if (child.type !== 'text' || !/https?:\/\//.test(child.value)) return [child];
+    return child.value.split(/(https?:\/\/\S+)/).flatMap((part) => {
+      if (!/^https?:\/\//.test(part)) return part ? [{ type: 'text', value: part }] : [];
+      return part.split(/(?<=[/.])/).flatMap((seg, i, a) => [
+        { type: 'text', value: seg },
+        ...(i < a.length - 1 ? [{ type: 'element', tagName: 'wbr', properties: {}, children: [] }] : []),
+      ]);
+    });
+  });
+}
+
 export const citations = defineHastPlugin({
   name: 'site-citations',
   async after(root, ctx) {
@@ -53,6 +69,8 @@ export const citations = defineHastPlugin({
     collectTextNodes(root, nodes);
     if (!nodes.length) return;
 
+    // NOTE: depends on Sätteri's internal `ctx.data.astro.frontmatter` (set by @astrojs/markdown-satteri);
+    // tests/pipeline.test.ts fails if an Astro/Sätteri upgrade moves it.
     const extra = ctx.data?.astro?.frontmatter?.bibliography;
     const bibFiles = [GLOBAL_BIB, ...(extra ? (Array.isArray(extra) ? extra : [extra]) : [])];
     const keys = bibKeys(bibFiles);
@@ -78,6 +96,7 @@ export const citations = defineHastPlugin({
       const same = kids.length > 0 && kids.every((k) => k.type === 'text') && kids.map((k) => k.value).join('') === n.value;
       if (!same) ctx.replaceNode(n, kids);
     });
+    addUrlBreaks(refs);
     ctx.appendChild(root, refs);
   },
 });
