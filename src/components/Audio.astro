@@ -1,0 +1,18 @@
+---
+// A native audio player with a download link. Nothing loads until play (preload="none").
+import { baseName, publicFileSize, sizeLabel } from '../lib/files';
+interface Props {
+  src: string;
+  title: string;
+}
+const { src, title } = Astro.props;
+if (!title?.trim()) throw new Error('Audio: title is required');
+const size = sizeLabel(publicFileSize(src));
+const hasCaption = Astro.slots.has('default');
+---
+<figure class="audio">
+  <p class="audio-title">{title}</p>
+  <audio controls preload="none" src={src}></audio>
+  <p class="file-links"><a href={src} download={baseName(src)}>Download ({size})</a></p>
+  {hasCaption && <figcaption><slot /></figcaption>}
+</figure>

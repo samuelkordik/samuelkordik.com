@@ -1,0 +1,19 @@
+---
+// A PDF card: always Open/Download links; an inline viewer only on wide screens (CSS hides it below 900px).
+import { baseName, publicFileSize, sizeLabel } from '../lib/files';
+interface Props {
+  src: string;
+  title: string;
+}
+const { src, title } = Astro.props;
+if (!title?.trim()) throw new Error('PdfEmbed: title is required');
+const size = sizeLabel(publicFileSize(src));
+---
+<div class="pdf">
+  <p class="pdf-title">{title}</p>
+  <p class="file-links">
+    <a href={src}>Open PDF</a>
+    <a href={src} download={baseName(src)}>Download ({size})</a>
+  </p>
+  <iframe class="pdf-frame" src={src} title={title} loading="lazy"></iframe>
+</div>
