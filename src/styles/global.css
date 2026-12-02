@@ -154,6 +154,13 @@ p { margin: 0; }
 .prose .footnotes h2 { font: 600 0.75rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .prose sup a { text-decoration: none; font-weight: 600; }
 
+/* References (rehype-citation, APA): same quiet block as footnotes, hanging indent */
+.prose .references { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--rule); font-size: 0.9375rem; color: var(--muted); }
+.prose .references::before { content: 'References'; display: block; margin-bottom: 1em; font: 600 0.75rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.prose .references .csl-entry { padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: anywhere; }
+.prose .references .csl-entry:target { background: var(--surface-2); }
+[id^='bib-'] { scroll-margin-top: 16px; }
+
 .callout { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 24px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .callout[data-type] { --callout-color: var(--sage); display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--callout-color); border-radius: 4px 8px 8px 4px; padding: 18px 22px; }

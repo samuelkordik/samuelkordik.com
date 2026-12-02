@@ -17,6 +17,7 @@ const postSchema = ({ image }: SchemaContext) =>
       cover: image().optional(),
       draft: z.boolean().default(false),
       wpUrl: z.url().optional(), // original WordPress URL (redirect source)
+      bibliography: z.string().optional(), // extra .bib file (project-relative), merged with src/data/references.bib
     });
 
 const writing = defineCollection({ loader: entries('writing'), schema: postSchema });
