@@ -11,6 +11,8 @@
   --green: #3e5a40;
   --sage: #9cb48a;
   --accent: #ff7a2f;
+  /* Warning colour: #f2cc4a is 10.16:1 on --surface (#1b251e), above the 3:1 non-text minimum; yellow, so apart from orange --accent. */
+  --amber: #f2cc4a;
   --accent-text: #ff9655;
   --on-night: #ffb27f;
   --on-accent: #1a1a1a;
@@ -152,6 +154,29 @@ p { margin: 0; }
 .prose sup a { text-decoration: none; font-weight: 600; }
 
 .callout { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 24px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.callout[data-type] { --callout-color: var(--sage); display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--callout-color); border-radius: 4px 8px 8px 4px; padding: 18px 22px; }
+.callout[data-type='tip'] { --callout-color: var(--accent); }
+.callout[data-type='warning'] { --callout-color: var(--amber); }
+.callout-icon { flex: none; margin-top: 3px; color: var(--callout-color); }
+.callout-main { min-width: 0; flex: 1; }
+.callout-title { font: 600 1.125rem/1.3 var(--display); color: #fff; margin: 0 0 0.35em; }
+.callout-body > :first-child { margin-top: 0; }
+.callout-body > :last-child { margin-bottom: 0; }
+.callout-body > * + * { margin-top: 0.8em; }
+.pullquote { margin: 2em 0; padding: 0.8em 0; border-block: 2px solid var(--accent); font: 500 clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem)/1.25 var(--display); color: #fff; text-wrap: balance; }
+.pullquote blockquote { margin: 0; padding: 0; border: 0; font: inherit; color: inherit; }
+.pullquote figcaption { margin-top: 0.6em; font: 600 0.875rem/1.3 var(--body); letter-spacing: 0.04em; color: var(--muted); }
+.pullquote cite { font-style: normal; }
+.pullquote cite::before { content: '\2014\00a0'; }
+.prose .pullquote blockquote { padding: 0; border: 0; font: inherit; }
+
+/* Footnotes: highlight the target, keep it clear of the top edge, quiet back-links */
+.footnotes li:target { background: var(--surface-2); }
+[id^='user-content-fn'] { scroll-margin-top: 16px; }
+.data-footnote-backref { color: var(--muted); text-decoration: none; }
+.prose a.data-footnote-backref { color: var(--muted); text-decoration: none; }
+.prose a.data-footnote-backref:hover, .data-footnote-backref:hover { color: var(--accent-text); text-decoration: underline; }
 
 @media (max-width: 900px) {
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

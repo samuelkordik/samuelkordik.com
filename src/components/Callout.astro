@@ -1,0 +1,22 @@
+---
+// A call-out box in a post or guide: note, tip or warning, with an optional title.
+// The type is spoken ("Note:") for screen readers; the icon is decorative.
+import { ICONS } from './icons';
+interface Props {
+  type?: 'note' | 'tip' | 'warning';
+  title?: string;
+}
+const { type = 'note', title } = Astro.props;
+if (!(type in ICONS)) {
+  throw new Error(`Callout: unknown type "${type}" (use note, tip or warning)`);
+}
+const label = type.charAt(0).toUpperCase() + type.slice(1);
+---
+<aside class="callout" data-type={type}>
+  <svg class="callout-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[type]} />
+  <div class="callout-main">
+    {title && <p class="callout-title"><span class="visually-hidden">{label}: </span>{title}</p>}
+    {!title && <span class="visually-hidden">{label}: </span>}
+    <div class="callout-body"><slot /></div>
+  </div>
+</aside>

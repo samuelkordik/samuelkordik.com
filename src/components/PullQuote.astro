@@ -1,0 +1,16 @@
+---
+// A pull quote: a line lifted from the text for emphasis. Without a cite it repeats text that is
+// already in the article, so it is hidden from screen readers; with a cite it is a real quotation.
+interface Props {
+  cite?: string;
+}
+const { cite } = Astro.props;
+---
+{cite ? (
+  <figure class="pullquote">
+    <blockquote><slot /></blockquote>
+    <figcaption><cite>{cite}</cite></figcaption>
+  </figure>
+) : (
+  <aside class="pullquote" aria-hidden="true"><slot /></aside>
+)}
