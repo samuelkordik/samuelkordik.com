@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { defineHastPlugin } from 'satteri';
 import rehypeCitation from 'rehype-citation';
 
@@ -72,7 +72,9 @@ export const citations = defineHastPlugin({
     // NOTE: depends on Sätteri's internal `ctx.data.astro.frontmatter` (set by @astrojs/markdown-satteri);
     // tests/pipeline.test.ts fails if an Astro/Sätteri upgrade moves it.
     const extra = ctx.data?.astro?.frontmatter?.bibliography;
-    const bibFiles = [GLOBAL_BIB, ...(extra ? (Array.isArray(extra) ? extra : [extra]) : [])];
+    // A missing file (e.g. a post whose `bibliography:` points nowhere yet) is skipped, not fatal:
+    // a post that cites nothing must still build, and a cited key it would have held stays plain text.
+    const bibFiles = [GLOBAL_BIB, ...(extra ? (Array.isArray(extra) ? extra : [extra]) : [])].filter((f) => existsSync(f));
     const keys = bibKeys(bibFiles);
 
     // One synthetic tree (a <p> per piece of candidate text) so the bibliography is built once.

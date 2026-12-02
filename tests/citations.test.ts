@@ -94,3 +94,14 @@ test('DOIs get break points so a line never ends on a lone digit', async () => {
   expect(html).toContain('CIRCOUTCOMES.<wbr>109.<wbr>889576');
   expect(text(html)).toContain('https://doi.org/10.1161/CIRCOUTCOMES.109.889576');
 });
+
+test('a missing per-post bibliography file does not fail a post that cites nothing', async () => {
+  const html = await render('follow @samuelkordik or mail@example.com', { bibliography: 'tests/fixtures/nope.bib' });
+  expect(text(html)).toContain('follow @samuelkordik or mail@example.com');
+  expect(html).not.toContain('id="refs"');
+});
+
+test('a missing per-post bibliography still lets global citations resolve', async () => {
+  const html = await render('Survival varies [@sasson2010].', { bibliography: 'tests/fixtures/nope.bib' });
+  expect(text(html)).toContain('(Sasson et al., 2010)');
+});
