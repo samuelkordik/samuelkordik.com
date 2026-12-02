@@ -1,9 +1,11 @@
-import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { expect, test, vi } from 'vitest';
-import { rehypePlugins } from '../markdown.config.mjs';
+import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
+import { afterEach, expect, test, vi } from 'vitest';
+import { citations } from '../markdown.config.mjs';
+
+afterEach(() => vi.restoreAllMocks());
 
 async function render(md: string, frontmatter: Record<string, unknown> = {}) {
-  const processor = await createMarkdownProcessor({ rehypePlugins, gfm: true });
+  const processor = await createSatteriMarkdownProcessor({ hastPlugins: [citations] });
   return (await processor.render(md, { frontmatter })).code;
 }
 
@@ -64,4 +66,25 @@ test('per-post bibliography frontmatter adds to the global file', async () => {
   const t = text(html);
   expect(t).toContain('A Fixture Book');
   expect(t).toContain('Predictors of Survival');
+});
+
+test('narrative and bracketed citations in the same paragraph', async () => {
+  const html = await render('As @sasson2010 said, and again [@sasson2010].');
+  expect(text(html)).toContain('Sasson et al. (2010) said');
+  expect(text(html)).toContain('(Sasson et al., 2010)');
+});
+
+test('opening quote at the start of a block stays an opening quote', async () => {
+  const html = await render('<dl><dt>SSH</dt><dd>"Secure Shell": a way.</dd></dl>\n\n"Quoted" start.');
+  expect(html).toContain('“Quoted” start.');
+});
+
+test('citations inside code are left alone', async () => {
+  const html = await render('Cite [@sasson2010].\n\n```\n[@sasson2010] raw\n```');
+  expect(text(html)).toContain('[@sasson2010] raw');
+});
+
+test('narrative citation after an unrelated @handle still converts', async () => {
+  const html = await render('Follow @samuelkordik. As @sasson2010 said, see [@sasson2010].');
+  expect(text(html)).toContain('Follow @samuelkordik. As Sasson et al. (2010) said');
 });

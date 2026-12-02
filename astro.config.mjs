@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { rehypePlugins } from './markdown.config.mjs';
+import { satteri } from '@astrojs/markdown-satteri';
+import { citations } from './markdown.config.mjs';
 import redirects from './src/redirects.json' with { type: 'json' };
 
 // Unlinked pages kept only so old URLs (and Samuel's email signature) keep working.
@@ -18,7 +19,7 @@ export default defineConfig({
     sitemap({ filter: (page) => !UNLISTED.some((p) => page.includes(p)) }),
   ],
   markdown: {
-    rehypePlugins,
+    processor: satteri({ hastPlugins: [citations] }),
     shikiConfig: { theme: 'github-dark-dimmed' },
   },
   image: { layout: 'constrained' },

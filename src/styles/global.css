@@ -157,7 +157,7 @@ p { margin: 0; }
 /* References (rehype-citation, APA): same quiet block as footnotes, hanging indent */
 .prose .references { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--rule); font-size: 0.9375rem; color: var(--muted); }
 .prose .references::before { content: 'References'; display: block; margin-bottom: 1em; font: 600 0.75rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.prose .references .csl-entry { padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: anywhere; }
+.prose .references .csl-entry { padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word; }
 .prose .references .csl-entry:target { background: var(--surface-2); }
 [id^='bib-'] { scroll-margin-top: 16px; }
 
