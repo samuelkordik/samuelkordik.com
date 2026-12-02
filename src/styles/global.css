@@ -140,6 +140,7 @@ p { margin: 0; }
 .prose .callout { font-size: 1rem; }
 .prose .callout > :first-child { margin-top: 0; }
 .prose .callout > * + * { margin-top: 0.8em; }
+.prose .callout[data-type] > * { margin-top: 0; }
 .prose dl.glossary dt { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #fff; margin-top: 1.2em; scroll-margin-top: 16px; }
 .prose dl.glossary dd { margin: 0.2em 0 0; color: var(--muted); }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5em; }
