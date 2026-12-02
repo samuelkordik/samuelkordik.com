@@ -62,19 +62,30 @@ export function providerName(v: VideoInfo): 'YouTube' | 'Vimeo' {
   return v.provider === 'youtube' ? 'YouTube' : 'Vimeo';
 }
 
-/** Poster image to be downloaded at build time (never hot-linked). Any failure → null. */
+async function getWithTimeout(url: string): Promise<Response> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res;
+}
+
+/**
+ * Poster image fetched once at build, resized to at most 640 px wide WebP and returned as a
+ * data: URI, so the page never requests the provider's CDN. Any failure → null.
+ */
 export async function thumbnailFor(v: VideoInfo): Promise<{ src: string; width: number; height: number } | null> {
   try {
+    let imageUrl: string;
     if (v.provider === 'youtube') {
-      return { src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, width: 480, height: 360 };
+      imageUrl = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    } else {
+      const d = await (await getWithTimeout(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(watchUrl(v))}`)).json();
+      if (!d?.thumbnail_url) return null;
+      imageUrl = d.thumbnail_url;
     }
-    const res = await fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(watchUrl(v))}`, {
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return null;
-    const d = await res.json();
-    if (!d?.thumbnail_url || !d.thumbnail_width || !d.thumbnail_height) return null;
-    return { src: d.thumbnail_url, width: d.thumbnail_width, height: d.thumbnail_height };
+    const bytes = Buffer.from(await (await getWithTimeout(imageUrl)).arrayBuffer());
+    const { default: sharp } = await import('sharp');
+    const { data, info } = await sharp(bytes).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
+    return { src: `data:image/webp;base64,${data.toString('base64')}`, width: info.width, height: info.height };
   } catch {
     return null;
   }

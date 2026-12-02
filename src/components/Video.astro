@@ -1,31 +1,21 @@
 ---
 // A YouTube or Vimeo video that loads nothing third-party until clicked.
-// The poster is downloaded at build time and served from the site; the iframe
+// The poster is fetched once at build and inlined (no request to the provider's CDN); the iframe
 // (youtube-nocookie / Vimeo dnt) is only created on click. Without JS the link still works.
-import { Image } from 'astro:assets';
 import { embedUrl, parseVideoUrl, providerName, thumbnailFor, watchUrl } from '../lib/video';
 interface Props {
   url: string;
   title: string;
 }
 const { url, title } = Astro.props;
-if (!title) throw new Error('Video: title is required');
+if (!title?.trim()) throw new Error('Video: title is required');
 const v = parseVideoUrl(url);
 const provider = providerName(v);
-let thumb = await thumbnailFor(v);
-// Probe the poster now so an offline or blocked fetch gives a plain play card instead of a failed image build.
-if (thumb) {
-  try {
-    const r = await fetch(thumb.src, { signal: AbortSignal.timeout(5000) });
-    if (!r.ok) thumb = null;
-  } catch {
-    thumb = null;
-  }
-}
+const thumb = await thumbnailFor(v);
 ---
 <figure class="video">
   <div class="video-frame" data-embed={embedUrl(v)} data-title={title}>
-    {thumb && <Image class="video-poster" src={thumb.src} width={thumb.width} height={thumb.height} alt="" widths={[480]} sizes="(max-width: 900px) 100vw, 68ch" />}
+    {thumb && <img class="video-poster" src={thumb.src} width={thumb.width} height={thumb.height} alt="" loading="lazy" decoding="async" />}
     <button type="button" class="video-play">
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
       <span class="visually-hidden">Play: {title}</span>
