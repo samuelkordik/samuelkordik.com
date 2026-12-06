@@ -2,8 +2,11 @@
 title: "A Golden Age Of Building"
 description: "AI coding assistants have gotten good, making it easier than ever to build things"
 pubDate: "2026-11-30"
+updatedDate: "2026-12-05"
 tags: []
 ---
+import Video from '../../../components/Video.astro';
+
 Marc Andreessen [wrote](https://a16z.com/why-software-is-eating-the-world/), way back in 2011, that, "software is eating the world.". Today, AI is eating software. Being able to code has always felt like a hidden superpower to me—with code, I was able to make things, to make computers do my bidding, to accomplish things that seem impossible to my non-tech-savvy peers, and to dramatically improve my personal productivity. But coding software takes time. Designing and building really good software took me a lot of time, and for a lot of projects, I had to weigh the time it took to build a tool against the potential time that tool would save me. 
 
 AI has changed that.
@@ -12,7 +15,7 @@ AI has changed that.
 
 A year ago, I felt like AI was a huge asset, helping me write code much faster (thanks to tools like Copilot in my IDE) and help me debug problems faster. But, at least for me, I didn't feel like it wrote *great* code and it utterly failed at tasks beyond improving a single function. 
 
-Then Claude Code came along, and the models had gotten much better. In February, I remember making the observation that they had gone from being a better version of Stack Overflow[^1] to being functionally like a pretty good intern. It still needed hand-holding and very clear, detailed instructions, but it could produce some good work. By June (when Fable was released), Claude Code and Opus 4.8 seemed to deliver a huge jump in capabilities. I felt like it was akin to a junior developer, able to write larger amounts of code with minimal hand-holding and decent code quality. I still felt like I had to review 100% of the code produced, and I often felt that while it wrote code that worked, Opus 4.8 wasn't delivering elegant code. Still, I was really impressed that I could outline a project, get it rolling, sit down on the couch and start a movie, check in on my phone and answer questions or give feedback, and several hours later have a ton of work done that actually worked pretty well. This wasn't *just* the models getting better. Some of this perceived capability leap was also the result of me learning to use them better—I spent time learning how to use Claude Code well, built some custom skills, set up my agent workspace better, and learned how to harness sub agents effectively.
+Then Claude Code came along, and the models had gotten much better. In February, I remember making the observation that they had gone from being a better version of Stack Overflow[^5] to being functionally like a pretty good intern. It still needed hand-holding and very clear, detailed instructions, but it could produce some good work. By June (when Fable was released), Claude Code and Opus 4.8 seemed to deliver a huge jump in capabilities. I felt like it was akin to a junior developer, able to write larger amounts of code with minimal hand-holding and decent code quality. I still felt like I had to review 100% of the code produced, and I often felt that while it wrote code that worked, Opus 4.8 wasn't delivering elegant code. Still, I was really impressed that I could outline a project, get it rolling, sit down on the couch and start a movie, check in on my phone and answer questions or give feedback, and several hours later have a ton of work done that actually worked pretty well. This wasn't *just* the models getting better. Some of this perceived capability leap was also the result of me learning to use them better—I spent time learning how to use Claude Code well, built some custom skills, set up my agent workspace better, and learned how to harness sub agents effectively.
 
 Then came Opus 5.5, this fall. Opus 5.5 truly delivered another huge leap in capabilities. Sonnet 5.5 is really good too. Fable is, of course, mind blowing, but also a bit slower and way more expensive[^2], so I've rarely used the Fable models. With Opus 5.5 (and with the different skills and my setup), I give general directions and watch as it goes, creates detailed plans, and then goes and builds things. The code it write, in my experience, has been really good. It's gotten really good at understanding my intent and working collaboratively. And it's finally developed some decent design taste.
 
@@ -40,9 +43,9 @@ AI is progressing so rapidly right now that I'm hesitant to imagine what comes n
 
 However, I do think I've had a glimmer of an idea of what the future we're headed to looks like. 
 
-Think about a science fiction show, something like *The Expanse*[^4]. The characters often have advanced user interfaces, where they can just say something like "Bring up this viewer" or "make this wider" and the interface adapts on the fly.
+Think about a science fiction show, something like *The Expanse*  [^4]. The characters often have advanced user interfaces, where they can just say something like "Bring up this viewer" or "make this wider" and the interface adapts on the fly.
 
-https://youtu.be/wgjapF-dAqg?t=16&si=dsdFbuyUi1o8gjDd From 0:16 to 3:43.
+<Video url={"https://youtu.be/wgjapF-dAqg?t=16&si=dsdFbuyUi1o8gjDd "} title="The Expanse — Alex Goes Slingshotting" />
 
 These systems are often voice-activated (because that makes for better TV), and that's a topic I'll come back to another time, but the cool thing is—the whole user interface seems incredibly malleable. Things can be changed and moved around in endlessly customizable ways using simple commands in plain English.
 
@@ -55,7 +58,8 @@ Extrapolate out the rate of AI progress and the ever-increasing capabilities of 
 
 
 
-[^1] For the non-coders, Stack Overflow is a popular Q&A website that was/is an invaluable resource for solving problems when coding.
-[^2] I'm using the Claude Pro plan, so instead of API costs, I see the cost of different models in how quickly they burn through my usage limits. Since I'm frequently hitting the 5-hour session usage limits and often getting close to the weekly limits, I've become acutely aware of which models cost more and when to use different models.
-[^3] This isn't the first time I've run this site off a static site generator. I started out using Wordpress, eons ago, because I was pretty familiar with Wordpress and writing plugins and other work as a side hustle at the time. At some point, I transitioned to Jekyl, and then about 3-4 years ago I redesigned it using Wordpress again. I've now made the switch back to a static site generator using Astro, because I didn't want the maintenance overhead that Wordpress brings and static sites are just faster.
-[^4] *The Expanse* is easily my favorite science fiction show ever and possibly the best one ever made. It's a royal shame it was cancelled early, and I'm holding out hope that somehow the series could still be finished out somehow.
+[^2]: I'm using the Claude Pro plan, so instead of API costs, I see the cost of different models in how quickly they burn through my usage limits. Since I'm frequently hitting the 5-hour session usage limits and often getting close to the weekly limits, I've become acutely aware of which models cost more and when to use different models.
+[^3]: This isn't the first time I've run this site off a static site generator. I started out using Wordpress, eons ago, because I was pretty familiar with Wordpress and writing plugins and other work as a side hustle at the time. At some point, I transitioned to Jekyl, and then about 3-4 years ago I redesigned it using Wordpress again. I've now made the switch back to a static site generator using Astro, because I didn't want the maintenance overhead that Wordpress brings and static sites are just faster.
+[^4]: *The Expanse* is easily my favorite science fiction show ever and possibly the best one ever made. It's a royal shame it was cancelled early, and I'm holding out hope that somehow the series could still be finished out somehow.
+
+[^5]: For the non-coders, Stack Overflow is a popular Q&A website that was/is an invaluable resource for solving problems when coding.
