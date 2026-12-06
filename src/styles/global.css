@@ -221,7 +221,7 @@ p { margin: 0; }
   :root { --bg: #fff; --ink: #111; --muted: #444; --rule: #ccc; --surface: #fff; --accent-text: #b8470f; --sage: #3e5a40; }
   .site-header, .site-footer, .no-print { display: none !important; }
   body { font-size: 10.5pt; }
-  .callout-title, .pullquote, .audio-title, .pdf-title { color: var(--ink); }
+  .callout-title, .pullquote, .audio .audio-title, .pdf .pdf-title { color: var(--ink); }
 }
 
 /* Buttons inside long-form content keep button styling */
