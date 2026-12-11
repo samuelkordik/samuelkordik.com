@@ -1,0 +1,44 @@
+---
+title: "Applied AI: Solving device Problems"
+description: "Using Claude Chat + my home built dashboard to find and save quick reference information"
+pubDate: "2026-12-11"
+tags: ["applied-ai", "homelab-dashboard"]
+---
+import Callout from '../../../components/Callout.astro';
+
+*This is the first in a series of posts sharing simple examples of how I am using AI tools to solve real-world problems. Most of these are not “big”, complicated, or impressive; my intention is to show others simple, easy-to-grasp applications of AI in everyday life.*
+
+![A GE universal remote control](./20261209-214624.jpg) At some point, we lost the remote control for our Blu-Ray player. So I picked up this cheap universal remote, cut a hole in the back and mounted an AirTag[^3], and set it up.
+
+Last night, it got busted open in a misguided game of catch, and once I reassembled it, it seems to have lost its programming. Of course, I couldn’t find the pamphlet with the programming instructions for our TV model. 
+
+These instructions are easily accessible online. But AI is even faster. I opened Claude on my phone, took a picture of the remote, and asked it the following (using voice mode and Haiku 5.5[^2]):
+
+```prompt
+I need the programming codes for this Ge universal remote for a 58” Hisense tv in our living room. Device information with greater detail may be available through the HomeLab dashboard MCP.
+```
+
+Claude was able to identify the TV model from my dashboard’s device information, looked up the remote code, and gave me the exact steps I needed to program the remote, all in about a minute. 
+___
+
+“HomeLab dashboard” is the [custom-built software](https://samuelkordik.com/guides/homelab-development-system/) I’ve got running on my home server to keep track of all kinds of information and handle a huge variety of custom tasks. It has an MCP server[^1], enabling the Claude app (or Gemini, ChatGPT, or other AI agents) to interact.
+
+One of the tabs in my dashboard is an inventory of our home electronics and devices, with information about their network connections, technical specs, and real-time monitoring of network connections. The dashboard even sends my phone push notifications whenever one of those monitored devices goes offline or comes back online.
+<Callout type="note">
+It’s worth noting that all of these services cost me close to $0 to run. It’s my software, running on my server, built around open-source libraries, and just needing internet (which is a fixed rate) and a tiny bit of electricity (around 0.8 kWh/day, so $2-4 a month, about the same as the lightbulb we have in our wax melt thingy). I do pay for Claude Pro ($20/mo) but the MCP connection work just as well in free tiers of AI agents.
+</Callout>
+___
+After fixing the remote, I realized it would be really convenient to just save the programming information in a quickly accessible place. So I then asked Claude to add this information to the device record on my dashboard, which it was able to quickly and easily do through the MCP. 
+
+Now, the next time I need to program it, I can just check the device reference card in my dashboard app:
+
+![Screenshot of the Living Room TV device reference card in the HomeLab dashboard app](./img-8060.jpg)
+
+___
+AI made this whole process really low-friction, which was huge for me since we were busy with getting dinner on and helping with homework and taking care of the dogs. 
+
+And to be clear, the reason AI was this helpful had a lot to do with the infrastructure I’ve built to support my AI agents. Having the information readily accessible to my AIs and giving them the ability to add to that information was key. But this doesn’t require custom dashboard software or a home server—this same approach could be done using Notion, for instance, which has an MCP. 
+
+[^1]: “MCP” stands for *Model Context Protocol*, and provides AI agents a standardized way to interact with websites and software tools. It’s secured, requiring me to authenticate before connections are set up, and has security mechanisms built in to help keep my information safe from mistakes made by my agents.
+[^2]: Haiku is Claude’s cheapest and fastest model. It excels at quickly finding answers, but isn’t good at more involved tasks like analyzing information.
+[^3]: This is seriously one of the best hacks for remote controls. We can easily find it anywhere in the house using our phones, and even the kids will ask me to “play a sound on the remote”, causing it to beep so they can figure out where it got left.
